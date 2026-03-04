@@ -1,0 +1,178 @@
+:root {
+    --bg-color: #fdf6e3; /* 羊皮紙暖色 */
+    --card-bg: #ffffff;
+    --primary-color: #ffaa80; /* 溫暖的珊瑚橘 */
+    --text-color: #5d5d5d;
+    --bubble-bg: #fff0f5; /* 淺粉色氣泡 */
+    --shadow: 0 8px 25px rgba(149, 157, 165, 0.15);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#ffe4d1 2px, transparent 2px);
+    background-size: 30px 30px; /* 點點背景 */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.main-container {
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 30px;
+    padding: 30px 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+/* 對話氣泡設計 */
+.speech-bubble {
+    background: var(--bubble-bg);
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    width: 100%;
+    min-height: 100px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ffdec2;
+}
+
+.bubble-arrow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #ffdec2;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 0 0 5px 0;
+    color: #4a4a4a;
+}
+
+p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #888;
+}
+
+/* 小動物舞台 */
+.pet-stage {
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 30px;
+    user-select: none;
+    transition: transform 0.1s;
+}
+
+.pet-stage:active {
+    transform: scale(0.95);
+}
+
+.pet-emoji {
+    font-size: 5rem;
+    animation: breathe 3s infinite ease-in-out;
+    z-index: 2;
+    position: relative;
+}
+
+.shadow {
+    width: 60px;
+    height: 10px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    margin: -10px auto 0;
+    animation: shadow-scale 3s infinite ease-in-out;
+}
+
+/* 動畫定義 */
+@keyframes breathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shadow-scale {
+    0%, 100% { transform: scale(1); opacity: 0.1; }
+    50% { transform: scale(0.8); opacity: 0.05; }
+}
+
+@keyframes happy-bounce {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.25); }
+    50% { transform: scale(0.9); }
+    70% { transform: scale(1.1); }
+}
+
+.happy {
+    animation: happy-bounce 0.5s ease !important;
+}
+
+/* 控制區 */
+.controls {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+.control-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+    margin-left: 5px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    background: #f9f9f9;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: border 0.3s;
+}
+
+select:focus {
+    border-color: var(--primary-color);
+}
+
+footer {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    color: #aaa;
+}

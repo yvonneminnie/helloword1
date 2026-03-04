@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Animal Hello World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="card">
+            
+            <div class="speech-bubble">
+                <h1 id="greeting">Loading...</h1>
+                <p id="sub-message">...</p>
+                <div class="bubble-arrow"></div>
+            </div>
+
+            <div class="pet-stage" id="pet-stage" title="點我摸摸頭！">
+                <div class="pet-emoji" id="pet-icon">🐱</div>
+                <div class="shadow"></div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Language</label>
+                    <select id="lang-select">
+                        <option value="zh-TW">繁體中文</option>
+                        <option value="en">English</option>
+                        <option value="jp">日本語</option>
+                        <option value="kr">한국어</option>
+                        <option value="meow">Meow (Cat)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Companion</label>
+                    <select id="pet-select">
+                        <option value="cat">貓咪 (Cat)</option>
+                        <option value="dog">狗狗 (Dog)</option>
+                        <option value="rabbit">兔兔 (Rabbit)</option>
+                        <option value="fox">狐狸 (Fox)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 Cozy Code Studio</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
